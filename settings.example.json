@@ -1,0 +1,9 @@
+{
+  "change": "add-greeting",
+  "store": "my-store",
+  "repoPath": "/absolute/path/of/your-repository",
+  "base": "origin/main",
+  "setupCommands": ["yarn install --immutable"],
+  "testCommands": ["yarn test"],
+  "checkpoints": [2]
+}

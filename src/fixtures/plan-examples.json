@@ -1,0 +1,104 @@
+{
+  "batch": {
+    "section": 2,
+    "tasks": [
+      "2.1",
+      "2.2",
+      "2.3"
+    ]
+  },
+  "workOrder": {
+    "change": "add-durable-jobs",
+    "tasks": [
+      "2.1",
+      "2.2",
+      "2.3"
+    ],
+    "round": 1,
+    "fixes": [],
+    "gaps": [],
+    "store": "my-store",
+    "codePath": "<worktree>",
+    "baseCommit": "a1b2c3d"
+  },
+  "workResult": {
+    "status": "done",
+    "tasksDone": [
+      "2.1",
+      "2.2",
+      "2.3"
+    ],
+    "files": [
+      "src/jobs.ts",
+      "src/JobService.ts",
+      "recovery.spec.ts"
+    ],
+    "checks": [
+      {
+        "task": "2.2",
+        "command": "yarn test",
+        "result": "pass"
+      }
+    ],
+    "deviations": [],
+    "question": null
+  },
+  "review": {
+    "findings": [
+      {
+        "id": "2-1",
+        "severity": "WARNING",
+        "task": "2.2",
+        "title": "Scenario not covered: Process is killed between two steps",
+        "evidence": "recovery.spec.ts:41 does not count the runs of step 1",
+        "recommendation": "Assert that step 1 ran once",
+        "contradicts": [
+          "spec"
+        ]
+      }
+    ],
+    "notVerified": [],
+    "checks": [
+      {
+        "task": "2.2",
+        "command": "yarn test",
+        "result": "pass",
+        "finding": null,
+        "answer": null
+      }
+    ],
+    "differences": []
+  },
+  "verdictFix": {
+    "verdict": "fix",
+    "decisions": [
+      {
+        "finding": "2-1",
+        "route": "fix",
+        "reason": "The spec scenario has no proof"
+      }
+    ],
+    "fixes": [
+      {
+        "finding": "2-1",
+        "task": "2.2",
+        "action": "Count the runs of step 1 in the restart test",
+        "doneWhen": "The test fails if step 1 runs twice"
+      }
+    ]
+  },
+  "gap": "## 2-2: The restart test covers one replica only (SUGGESTION)\n\n- Gap: no test runs two replicas.\n- Reason: the design assumes one replica.\n- Look again: when the service needs a second replica.",
+  "task": "- [ ] 2.4 Log the run ID when recovery starts a run; verify with a spec that reads the log line (needs 2.2, from 2-3)",
+  "verdictCommit": {
+    "verdict": "commit",
+    "decisions": [
+      {
+        "finding": "2-2",
+        "route": "gap",
+        "reason": "The design assumes one replica"
+      }
+    ],
+    "codeCommit": "feat(jobs): add durable jobs",
+    "storeCommit": "Approve section 2 of add-durable-jobs"
+  }
+}
